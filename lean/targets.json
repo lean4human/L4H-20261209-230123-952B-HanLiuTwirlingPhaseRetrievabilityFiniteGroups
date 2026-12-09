@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-230123-952B-HanLiuTwirlingPhaseRetrievabilityFiniteGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite group and let $\\pi=\\bigoplus_{i=1}^d (I_{m_i}\\otimes\\pi_i)$ act on $H=\\bigoplus_{i=1}^d(\\mathbb C^{m_i}\\otimes H_i)$. The $\\pi_i\\colon G\\to U(H_i)$ are pairwise inequivalent irreducible unitary representations. Each $H_i$ is a nonzero finite-dimensional complex Hilbert space, and each multiplicity $m_i$ is positive.\n\nFor every nonnegative integer $k$ with $\\mathcal I_k\\le d<\\mathcal I_{k+1}$, does the following equality hold?\n$$\n\\operatorname{pr}(\\Phi_\\pi)=\\max\\{\\beta(\\Phi_\\pi),k\\}.\n$$",
+          "title": "Han–Liu conjecture on phase retrievability of twirling channels (finite groups)",
+          "value": "The conjecture asks whether the largest dimension on which the twirl can distinguish pure inputs is determined by the largest correctable code dimension and the number of inequivalent irreducible representations through the phase-retrieval frame thresholds."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群，酉表示 $\\pi=\\bigoplus_{i=1}^d (I_{m_i}\\otimes\\pi_i)$ 作用在 $H=\\bigoplus_{i=1}^d(\\mathbb C^{m_i}\\otimes H_i)$ 上。各 $\\pi_i\\colon G\\to U(H_i)$ 是两两不等价的不可约酉表示，$H_i$ 是非零有限维复希尔伯特空间，每个重数 $m_i$ 都为正。\n\n对任意非负整数 $k$，若 $\\mathcal I_k\\le d<\\mathcal I_{k+1}$，下式是否成立？\n$$\n\\operatorname{pr}(\\Phi_\\pi)=\\max\\{\\beta(\\Phi_\\pi),k\\}.\n$$",
+          "title": "Han–Liu 群平均信道的相位恢复猜想（有限群情形）",
+          "value": "该猜想询问信道能够区分纯态的最大子空间维数，能否由最大可纠错码维数和不等价不可约表示的个数通过相位恢复标架的长度阈值确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Deguang Han",
+          "Kai Liu"
+        ],
+        "locator": "Section 5, p. 13 (PDF p. 13), final unnumbered Conjecture immediately before References. The Lean target takes the finite-group specialization.",
+        "path": "README.md",
+        "prior_credit": "Han and Liu proved the lower bound in Theorem 5.5 and proved the conjectured equality for a sum of distinct one-dimensional representations of multiplicity one in the paragraph preceding the conjecture. TrureTuring’s cited Lean theorem refutes the universal equality with a finite cyclic group of order three and three characters of multiplicity two.",
+        "revision": "63367f3c99de5bea968e3f1642c3215166f02c3c",
+        "sha256": "8bd78f130e4f3a2070e4d13242f112c6741f18ce0ba8f899b785fc7ecbf8cb07"
+      },
+      "state": "preparing",
+      "target_digest": "9b483d5af29aa76a8feb2dba6300a2ea62506a74552593a0bfa94eaa11b72d82"
+    }
+  }
 }
