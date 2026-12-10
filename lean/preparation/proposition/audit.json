@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A finite group contains an identity. The empty block sum is the zero space, and one block gives the ordinary tensor product with its multiplicity factor.",
+      "clause": "finite-group-block-decomposition",
+      "conclusion": "The constructed unitary block representation is the representation used for both the twirl and the code dimension in the target equality.",
+      "definitions": "The dependent sum of indices i with pairs of multiplicity and representation coordinates realizes the direct sum of tensor products. block diagonal matrices and the Kronecker product act by the identity on each multiplicity factor.",
+      "dependencies": "Orthonormal bases identify the finite complex Hilbert spaces with coordinate spaces, and the finite index set can be ordered. Matrix unitarity and the representation laws preserve these identifications.",
+      "hypotheses": "The outer target supplies the finite group structure and a unitary homomorphism for each summand. The irreducibility, inequivalence, and positivity requirements appear in the succeeding premises.",
+      "nonvacuity": "The trivial group with one summand of complex dimension one and multiplicity one supplies a nonzero block representation.",
+      "quantifiers": "The target ranges over every finite group, every number of summands, and every indexed tuple of dimensions, multiplicities, and unitary representations with the stated conditions.",
+      "scope_and_credit": "The decomposition follows the paper’s Introduction and Section 2.1, pp. 2–3. The registered specialization uses finite groups with their discrete compact topology.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distinct-index condition is vacuous for zero or one summand. Positive dimensions and multiplicities exclude phantom summands when an index is present.",
+      "clause": "irreducibility-inequivalence-and-positive-multiplicities",
+      "conclusion": "The hypotheses describe exactly the occurring isotypic blocks. In particular d counts distinct irreducible types that occur with positive multiplicity.",
+      "definitions": "Irreducibility means positive dimension and only the zero and full invariant complex subspaces. Inequivalence means there is no invertible complex-linear intertwiner. For unitary representations any invertible intertwiner yields a unitary one by polar decomposition.",
+      "dependencies": "The conditions use complex submodules, complex-linear equivalences, and the group action on coordinates. Positive natural multiplicities are expressed by the bound one.",
+      "hypotheses": "The target supplies unitary matrices through rho and explicitly assumes irreducibility, pairwise inequivalence, and one or more copies of each represented summand.",
+      "nonvacuity": "The three distinct one-dimensional characters of the group of order three satisfy these requirements with multiplicity two.",
+      "quantifiers": "The target tests each summand for irreducibility and each pair of distinct indices for inequivalence. It also tests every multiplicity for positivity.",
+      "scope_and_credit": "The Introduction and Section 2.1 state the representation conventions. The final conjecture on p. 13 applies them to its pairwise inequivalent irreducible summands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a group of order one the channel is the identity. The same matrix formula is defined on a zero-dimensional space.",
+      "clause": "normalized-twirl",
+      "conclusion": "The output is the same uniform average of conjugates that the frozen manuscript writes as the finite-group twirling channel.",
+      "definitions": "The inverse of the cardinality gives the normalized counting measure. The matrix star is the conjugate transpose and equals the inverse on a unitary representation matrix.",
+      "dependencies": "The coordinate formula uses the finite sum, complex scalar multiplication, matrix product, and adjoint. A change of orthonormal coordinates conjugates the complete formula.",
+      "hypotheses": "The group is finite and nonempty, and the representation takes values in the unitary group. Thus the normalization is defined with a nonzero denominator.",
+      "nonvacuity": "The trivial representation on a one-dimensional complex space gives a concrete identity channel with nonzero inputs.",
+      "quantifiers": "For the selected representation the definition acts on each square operator and sums once over all elements of the finite group.",
+      "scope_and_credit": "Section 2.2, pp. 3–4, supplies Haar averaging and its finite form. The use of normalized counting measure is the finite-group specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subspace is admissible, the dimensions are bounded by the ambient dimension, and dimension zero is the only value in the zero space.",
+      "clause": "phase-retrievability-index",
+      "conclusion": "The implication recovers equality of the original rank-one operators. Taking the natural supremum of the admissible dimensions yields the largest such dimension.",
+      "definitions": "The operator x tensor x in the paper is the matrix with entries x_i times the conjugate of x_j. vecMulVec applied to x and star x is that matrix. finrank is complex dimension.",
+      "dependencies": "This definition uses submodules, their finite complex rank, the outer product, and the chosen twirl. The admissible set has a maximum by nonemptiness and a finite bound.",
+      "hypotheses": "The output equality is the antecedent of the implication for two vectors in the same candidate subspace. Vectors of every norm are allowed by the paper’s displayed criterion.",
+      "nonvacuity": "For the identity channel the entire ambient subspace has the property, so the set of eligible dimensions can contain positive values.",
+      "quantifiers": "For each complex subspace M, both vectors range independently over M. The definition maximizes over all such subspaces satisfying the stated implication for every pair.",
+      "scope_and_credit": "Section 2.3, p. 5, defines the index by pure-state injectivity. Only this index enters the final conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero projection witnesses the zero code. Code dimensions are bounded by the ambient dimension, and an identity channel admits its entire input space as a code.",
+      "clause": "quantum-code-dimension",
+      "conclusion": "The natural supremum of the dimensions of the subspaces satisfying the compression condition equals beta, the maximum dimension of a correctable code.",
+      "definitions": "A self-adjoint idempotent with range M is the orthogonal projection onto M. The finite twirl has Kraus operators pi(g) divided by the square root of the group order.",
+      "dependencies": "The range predicate fixes the code subspace, and self-adjointness and idempotence fix the orthogonal projection. Lemma 3.1 identifies the compression condition with correctability.",
+      "hypotheses": "The compression of each pi(g) adjoint times pi(h) is scalar on the projection. Changing from normalized Kraus operators only rescales the scalar by the common group order. The adjoint condition gives the Hermitian scalar array for a nonzero projection, and zero works for the zero projection.",
+      "nonvacuity": "The zero code gives a nonempty set of candidates. The fixed example uses a positive code dimension of two.",
+      "quantifiers": "For each candidate complex subspace there must exist its orthogonal projection and a scalar for every ordered pair of group elements. The maximum ranges over all eligible subspaces.",
+      "scope_and_credit": "Section 3, Lemma 3.1, p. 5, supplies the code test. Page 6 defines beta, and Theorem 3.4 on p. 7 evaluates it for the source’s blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family qualifies in dimension zero since the only vector is zero. One nonzero coordinate vector suffices in dimension one, and an empty family fails in dimension one.",
+      "clause": "minimum-complex-frame-length",
+      "conclusion": "The conclusion is equality of rank-one operators. The nonempty set of natural lengths has a minimum, so its infimum represents the least achievable frame length itself.",
+      "definitions": "The norm of the dot product with the conjugate of a frame vector is the magnitude of its complex coefficient. Any finite family passing this phase test spans because a vector orthogonal to the family and zero would otherwise have identical measurements.",
+      "dependencies": "The definition uses finite indexing, complex conjugation, finite dot products and their norms, plus the natural infimum. Finite-dimensional spanning yields the usual frame condition.",
+      "hypotheses": "Both vectors and all frame vectors inhabit the same complex coordinate space. The premise requires equality of every magnitude, with no restriction to unit vectors or generic families.",
+      "nonvacuity": "Coordinate vectors together with their pairwise sums and their pairwise sums with an imaginary factor give a finite family that recovers all entries of the rank-one matrix.",
+      "quantifiers": "For each natural k the infimum ranges over lengths of finite families. Its test takes every pair of vectors in the complex k-space and checks agreement at every frame index.",
+      "scope_and_credit": "Section 2.3, p. 4, defines the complex minimum, and p. 12 recalls it for the conjecture. The explicit natural convention adds the empty family in dimension zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The added natural zero convention gives I_0 equal to zero and I_1 equal to one. Thus k equal to zero applies only to d equal to zero. Spanning forces I_k at least k and excludes positive k when d is zero. The zero representation has both indices zero.",
+      "clause": "universal-threshold-and-equality",
+      "conclusion": "The target asserts equality of the phase-retrievability index with the maximum of the code dimension and k. This is the positive universal proposition from the conjecture.",
+      "definitions": "The count d is the number of irreducible types present. The threshold at k uses the least complex frame length, and the next threshold uses the length in dimension k plus one.",
+      "dependencies": "The proposition uses the definitions of the block representation, twirl, phase index, code dimension, and frame length. A proof or disproof is a separate theorem about this proposition.",
+      "hypotheses": "The first comparison allows equality of the lower threshold with d. The second requires d to be strictly smaller than the next threshold. Positive multiplicities and irreducibility keep d tied to the represented types.",
+      "nonvacuity": "The group of order three with three distinct characters of multiplicity two and k equal to one meets both bounds. The fixed upstream theorem supplies these hypotheses explicitly.",
+      "quantifiers": "Every admissible tuple of group, block data, and representations is quantified, followed by every natural k. Both frame inequalities are premises about that same k.",
+      "scope_and_credit": "Han and Liu propose the equality at the end of Section 5. Theorem 5.5 gives a lower bound and the preceding paragraph proves a special case. TrureTuring later negates the finite-group proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73df699410a6afa1b8027a83c0168456d908d045d6c207e195ab5a44966aa89d",
+  "repository": "lean4human/L4H-20261209-230123-952B-HanLiuTwirlingPhaseRetrievabilityFiniteGroups",
+  "reviewer_operation": "site-review-bVoIUoqRlNu712fkOrUdjtYm3XWMHk9-94waey4gpww",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete final conjecture on p. 13, its representation conventions on pp. 2–3, the twirl and phase-retrieval definitions on pp. 3–5, and the code criterion and dimension on pp. 5–7 against the frozen README and Target. Seven clauses cover the block model, representation hypotheses, each quantity in the equality, both threshold comparisons, and the universal equality. The finite-group scope is explicit. The zero-dimensional convention adds only the trivial equality on the empty representation. Han and Liu state the conjecture, the preceding special case and the lower bound. The fixed TrureTuring declaration supplies the later counterexample separately from the positive target.",
+  "source_digest": "8bd78f130e4f3a2070e4d13242f112c6741f18ce0ba8f899b785fc7ecbf8cb07",
+  "target_id": "proposition"
+}

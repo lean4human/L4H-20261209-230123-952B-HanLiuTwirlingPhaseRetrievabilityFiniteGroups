@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite group and let $\\pi=\\bigoplus_{i=1}^d (I_{m_i}\\otimes\\pi_i)$ act on $H=\\bigoplus_{i=1}^d(\\mathbb C^{m_i}\\otimes H_i)$.",
+      "id": "finite-group-block-decomposition",
+      "lean_fragment": "noncomputable def HanLiuTwirling.blockRep {d : ℕ} {n : Fin d → ℕ}\n    (rho : ∀ i, G →* Matrix.unitaryGroup (Fin (n i)) ℂ) (m : Fin d → ℕ) :\n    G →* Matrix.unitaryGroup (Σ i, Fin (m i) × Fin (n i)) ℂ where\n  toFun g := ⟨blockDiagonal' (fun i =>\n    (1 : Matrix (Fin (m i)) (Fin (m i)) ℂ) ⊗ₖ (rho i g : Matrix _ _ ℂ)), by\n    apply Matrix.mem_unitaryGroup_iff'.mpr\n    simp only [Matrix.star_eq_conjTranspose, Matrix.blockDiagonal'_conjTranspose,\n      Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one, ← Matrix.blockDiagonal'_mul,\n      ← Matrix.mul_kronecker_mul, Matrix.one_mul]\n    simp only [← Matrix.star_eq_conjTranspose, Matrix.mem_unitaryGroup_iff'.mp (rho _ g).property,\n        Matrix.one_kronecker_one]\n    change blockDiagonal' (1 : ∀ i : Fin d, Matrix (Fin (m i) × Fin (n i)) (Fin (m i) × Fin (n i))\n        ℂ) = 1\n    exact Matrix.blockDiagonal'_one⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $\\pi_i\\colon G\\to U(H_i)$ are pairwise inequivalent irreducible unitary representations. Each $H_i$ is a nonzero finite-dimensional complex Hilbert space, and each multiplicity $m_i$ is positive.",
+      "id": "irreducibility-inequivalence-and-positive-multiplicities",
+      "lean_fragment": "noncomputable def HanLiuTwirling.Irreducible {n : ℕ} (rho : G →* Matrix.unitaryGroup (Fin n) ℂ) : Prop :=\n  0 < n ∧ ∀ M : Submodule ℂ (Fin n → ℂ),\n    (∀ g x, x ∈ M → (rho g : Matrix (Fin n) (Fin n) ℂ) *ᵥ x ∈ M) → M = ⊥ ∨ M = ⊤\n\nnoncomputable def HanLiuTwirling.Inequivalent {n k : ℕ} (rho : G →* Matrix.unitaryGroup (Fin n) ℂ)\n    (sigma : G →* Matrix.unitaryGroup (Fin k) ℂ) : Prop :=\n  ¬ ∃ T : (Fin n → ℂ) ≃ₗ[ℂ] (Fin k → ℂ), ∀ g x,\n    T ((rho g : Matrix (Fin n) (Fin n) ℂ) *ᵥ x) =\n      (sigma g : Matrix (Fin k) (Fin k) ℂ) *ᵥ T x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The twirling channel is\n$$\n\\Phi_\\pi(X)=\\frac{1}{|G|}\\sum_{g\\in G}\\pi(g)X\\pi(g)^*.\n$$",
+      "id": "normalized-twirl",
+      "lean_fragment": "noncomputable def HanLiuTwirling.twirl (pi : G →* Matrix.unitaryGroup I ℂ) (X : Matrix I I ℂ) : Matrix I I ℂ :=\n  (Fintype.card G : ℂ)⁻¹ • ∑ g, (pi g : Matrix I I ℂ) * X * star (pi g : Matrix I I ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its phase-retrievability index $\\operatorname{pr}(\\Phi_\\pi)$ is the largest complex dimension of a subspace $M\\subseteq H$ such that for all $x,y\\in M$, $\\Phi_\\pi(xx^*)=\\Phi_\\pi(yy^*)$ implies $xx^*=yy^*$.",
+      "id": "phase-retrievability-index",
+      "lean_fragment": "noncomputable def HanLiuTwirling.PhaseRetrievable (Phi : Matrix I I ℂ → Matrix I I ℂ)\n    (M : Submodule ℂ (I → ℂ)) : Prop :=\n  ∀ x ∈ M, ∀ y ∈ M,\n    Phi (vecMulVec x (star x)) = Phi (vecMulVec y (star y)) →\n      vecMulVec x (star x) = vecMulVec y (star y)\n\nnoncomputable def HanLiuTwirling.pr (Phi : Matrix I I ℂ → Matrix I I ℂ) : ℕ :=\n  sSup {k | ∃ M : Submodule ℂ (I → ℂ),\n    Module.finrank ℂ M = k ∧ HanLiuTwirling.PhaseRetrievable Phi M}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\beta(\\Phi_\\pi)$ is the largest complex dimension of a quantum code for the channel. A subspace is a quantum code exactly when its orthogonal projection $P$ satisfies $P\\pi(g)^*\\pi(h)P=c_{g,h}P$ for some scalars $c_{g,h}$ and every $g,h\\in G$.",
+      "id": "quantum-code-dimension",
+      "lean_fragment": "noncomputable def HanLiuTwirling.IsCode (pi : G →* Matrix.unitaryGroup I ℂ) (M : Submodule ℂ (I → ℂ)) : Prop :=\n  ∃ P : Matrix I I ℂ, star P = P ∧ P * P = P ∧ LinearMap.range P.mulVecLin = M ∧\n    ∃ c : G → G → ℂ, ∀ g h,\n      P * star (pi g : Matrix I I ℂ) * (pi h : Matrix I I ℂ) * P = c g h • P\n\nnoncomputable def HanLiuTwirling.beta (pi : G →* Matrix.unitaryGroup I ℂ) : ℕ :=\n  sSup {k | ∃ M : Submodule ℂ (I → ℂ), Module.finrank ℂ M = k ∧ HanLiuTwirling.IsCode pi M}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\mathcal I_k$ is the least length $N$ of a frame $(f_j)_{j=1}^N$ in $\\mathbb C^k$ such that equality of all magnitudes $|\\langle x,f_j\\rangle|=|\\langle y,f_j\\rangle|$ implies $xx^*=yy^*$ for every $x,y\\in\\mathbb C^k$.",
+      "id": "minimum-complex-frame-length",
+      "lean_fragment": "noncomputable def HanLiuTwirling.frameLength (k : ℕ) : ℕ :=\n  sInf {n | ∃ f : Fin n → (Fin k → ℂ), ∀ x y : Fin k → ℂ,\n    (∀ j, ‖dotProduct x (star (f j))‖ = ‖dotProduct y (star (f j))‖) →\n      vecMulVec x (star x) = vecMulVec y (star y)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $k$ with $\\mathcal I_k\\le d<\\mathcal I_{k+1}$, does the following equality hold?\n$$\n\\operatorname{pr}(\\Phi_\\pi)=\\max\\{\\beta(\\Phi_\\pi),k\\}.\n$$",
+      "id": "universal-threshold-and-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G] (d : ℕ) (n m : Fin d → ℕ)\n    (rho : ∀ i, G →* Matrix.unitaryGroup (Fin (n i)) ℂ),\n    (∀ i, HanLiuTwirling.Irreducible (rho i)) →\n    (∀ i j, i ≠ j → HanLiuTwirling.Inequivalent (rho i) (rho j)) →\n    (∀ i, 1 ≤ m i) → ∀ k : ℕ,\n    HanLiuTwirling.frameLength k ≤ d → d < HanLiuTwirling.frameLength (k + 1) →\n    HanLiuTwirling.pr (HanLiuTwirling.twirl (HanLiuTwirling.blockRep rho m)) = max (HanLiuTwirling.beta (HanLiuTwirling.blockRep rho m)) k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-63367f3c99de5bea968e3f1642c3215166f02c3c",
+  "reading": {
+    "en": {
+      "contribution": "The target states the universal equality for finite groups. It expresses normalized twirling, pure-state injectivity, correctability, and least phase-retrievable frame length in finite complex matrix coordinates.",
+      "credit": "Deguang Han and Kai Liu proposed the equality and proved a lower bound and the multiplicity-one character case in arXiv:2311.16349v1. The fixed TrureTuring result separately refutes the universal equality using a cyclic group of order three.",
+      "motivation": "The conjecture asks whether the phase-retrievable subspace dimension of a twirl is fixed by the correctable code dimension and the complex frame-length threshold for its number of irreducible types.",
+      "statement": "Let $G$ be a finite group and let $\\pi=\\bigoplus_{i=1}^d (I_{m_i}\\otimes\\pi_i)$ act on $H=\\bigoplus_{i=1}^d(\\mathbb C^{m_i}\\otimes H_i)$. The $\\pi_i\\colon G\\to U(H_i)$ are pairwise inequivalent irreducible unitary representations. Each $H_i$ is a nonzero finite-dimensional complex Hilbert space, and each multiplicity $m_i$ is positive.\n\nFor every nonnegative integer $k$ with $\\mathcal I_k\\le d<\\mathcal I_{k+1}$, does the following equality hold?\n$$\n\\operatorname{pr}(\\Phi_\\pi)=\\max\\{\\beta(\\Phi_\\pi),k\\}.\n$$",
+      "title": "Han–Liu conjecture on phase retrievability of twirling channels (finite groups)"
+    },
+    "zh": {
+      "contribution": "Lean 目标用有限复矩阵空间表达归一化群平均、纯态单射性、量子码的纠错判据和最短复相位恢复标架长度，并陈述该等式的有限群全称命题。",
+      "credit": "Deguang Han 和 Kai Liu 在 arXiv:2311.16349v1 提出等式，并证明下界及重数均为一的一维表示情形。TrureTuring 的固定声明用三阶循环群否证该全称等式。",
+      "motivation": "猜想询问群平均信道可实现相位恢复的最大复维数，能否由最大可纠错量子码维数与不可约表示种类数对应的最短复相位恢复标架阈值确定。",
+      "statement": "设 $G$ 为有限群，酉表示 $\\pi=\\bigoplus_{i=1}^d (I_{m_i}\\otimes\\pi_i)$ 作用在 $H=\\bigoplus_{i=1}^d(\\mathbb C^{m_i}\\otimes H_i)$ 上。各 $\\pi_i\\colon G\\to U(H_i)$ 是两两不等价的不可约酉表示，$H_i$ 是非零有限维复希尔伯特空间，每个重数 $m_i$ 都为正。\n\n对任意非负整数 $k$，若 $\\mathcal I_k\\le d<\\mathcal I_{k+1}$，下式是否成立？\n$$\n\\operatorname{pr}(\\Phi_\\pi)=\\max\\{\\beta(\\Phi_\\pi),k\\}.\n$$",
+      "title": "Han–Liu 群平均信道的相位恢复猜想（有限群情形）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-230123-952B-HanLiuTwirlingPhaseRetrievabilityFiniteGroups",
+  "review_scope": {
+    "boundary_cases": "The group is nonempty. Zero subspaces are allowed in both dimension maxima. The empty block sum gives the zero space and the frame thresholds permit k equal to zero only for d equal to zero.",
+    "correspondence": {
+      "conclusion": "The phase-retrievability index equals the maximum of the code dimension and k. The formal target retains the equality as a universally quantified positive proposition.",
+      "correspondence": "Finite orthonormal coordinates give the block representation and outer products. Normalized counting measure gives the finite twirl, and the Kraus compression condition yields the code dimension. The phase test itself implies the spanning property for frames.",
+      "definitions": "Sections 2.1–2.3 and 3 define the representation blocks, normalized twirl, pure-state injectivity index, complex frame length and maximum dimension of a correctable quantum code.",
+      "hypotheses": "Quantify over finite groups, nonzero irreducible unitary summands, pairwise inequivalence, positive multiplicities, and natural k satisfying the weak lower comparison and strict upper comparison for d.",
+      "reviewer": "site-review-bVoIUoqRlNu712fkOrUdjtYm3XWMHk9-94waey4gpww",
+      "scope": "The paper works with compact groups and finite-dimensional continuous unitary representations. This target covers their finite discrete group instances, with the explicit zero-dimensional conventions.",
+      "source_statement": "The final unnumbered conjecture in Section 5 of arXiv:2311.16349v1, printed and PDF p. 13, asserts the equality under the two frame-length comparisons for a decomposition into inequivalent irreducible types."
+    },
+    "dependencies": "The target uses Mathlib’s finite matrix, algebraic, submodule and dimension primitives. The connection to the paper uses normalized Haar measure for finite groups and the compression criterion for quantum codes from Lemma 3.1.",
+    "domains": "Finite groups act by finite-dimensional complex unitary representations. The frame spaces are complex and finite dimensional, with natural indexing of blocks, dimensions, multiplicities, and frame lengths.",
+    "nonvacuity": "The fixed cyclic group of order three instance satisfies the hypotheses with three one-dimensional inequivalent summands of multiplicity two and k equal to one.",
+    "preparer": "site-publication-63367f3c99de5bea968e3f1642c3215166f02c3c",
+    "reviewer": "site-review-bVoIUoqRlNu712fkOrUdjtYm3XWMHk9-94waey4gpww",
+    "source_sha256": "8bd78f130e4f3a2070e4d13242f112c6741f18ce0ba8f899b785fc7ecbf8cb07",
+    "target_digest": "9b483d5af29aa76a8feb2dba6300a2ea62506a74552593a0bfa94eaa11b72d82"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Deguang Han",
+      "Kai Liu"
+    ],
+    "locator": "Section 5, p. 13 (PDF p. 13), final unnumbered Conjecture immediately before References. The Lean target takes the finite-group specialization.",
+    "path": "README.md",
+    "prior_credit": "Han and Liu proved the lower bound in Theorem 5.5 and proved the conjectured equality for a sum of distinct one-dimensional representations of multiplicity one in the paragraph preceding the conjecture. TrureTuring’s cited Lean theorem refutes the universal equality with a finite cyclic group of order three and three characters of multiplicity two.",
+    "revision": "63367f3c99de5bea968e3f1642c3215166f02c3c",
+    "sha256": "8bd78f130e4f3a2070e4d13242f112c6741f18ce0ba8f899b785fc7ecbf8cb07"
+  },
+  "source_digest": "8bd78f130e4f3a2070e4d13242f112c6741f18ce0ba8f899b785fc7ecbf8cb07",
+  "sources": {
+    "README.md": {
+      "sha256": "8bd78f130e4f3a2070e4d13242f112c6741f18ce0ba8f899b785fc7ecbf8cb07"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar\nimport Mathlib.LinearAlgebra.Matrix.DotProduct\n\nopen Matrix\nopen scoped BigOperators Kronecker ComplexOrder\n\nvariable {G I : Type} [Group G] [Fintype G] [Fintype I] [DecidableEq I]\n\nnoncomputable def HanLiuTwirling.twirl (pi : G →* Matrix.unitaryGroup I ℂ) (X : Matrix I I ℂ) : Matrix I I ℂ :=\n  (Fintype.card G : ℂ)⁻¹ • ∑ g, (pi g : Matrix I I ℂ) * X * star (pi g : Matrix I I ℂ)\n\nnoncomputable def HanLiuTwirling.PhaseRetrievable (Phi : Matrix I I ℂ → Matrix I I ℂ)\n    (M : Submodule ℂ (I → ℂ)) : Prop :=\n  ∀ x ∈ M, ∀ y ∈ M,\n    Phi (vecMulVec x (star x)) = Phi (vecMulVec y (star y)) →\n      vecMulVec x (star x) = vecMulVec y (star y)\n\nnoncomputable def HanLiuTwirling.pr (Phi : Matrix I I ℂ → Matrix I I ℂ) : ℕ :=\n  sSup {k | ∃ M : Submodule ℂ (I → ℂ),\n    Module.finrank ℂ M = k ∧ HanLiuTwirling.PhaseRetrievable Phi M}\n\nnoncomputable def HanLiuTwirling.IsCode (pi : G →* Matrix.unitaryGroup I ℂ) (M : Submodule ℂ (I → ℂ)) : Prop :=\n  ∃ P : Matrix I I ℂ, star P = P ∧ P * P = P ∧ LinearMap.range P.mulVecLin = M ∧\n    ∃ c : G → G → ℂ, ∀ g h,\n      P * star (pi g : Matrix I I ℂ) * (pi h : Matrix I I ℂ) * P = c g h • P\n\nnoncomputable def HanLiuTwirling.beta (pi : G →* Matrix.unitaryGroup I ℂ) : ℕ :=\n  sSup {k | ∃ M : Submodule ℂ (I → ℂ), Module.finrank ℂ M = k ∧ HanLiuTwirling.IsCode pi M}\n\nnoncomputable def HanLiuTwirling.frameLength (k : ℕ) : ℕ :=\n  sInf {n | ∃ f : Fin n → (Fin k → ℂ), ∀ x y : Fin k → ℂ,\n    (∀ j, ‖dotProduct x (star (f j))‖ = ‖dotProduct y (star (f j))‖) →\n      vecMulVec x (star x) = vecMulVec y (star y)}\n\nnoncomputable def HanLiuTwirling.Irreducible {n : ℕ} (rho : G →* Matrix.unitaryGroup (Fin n) ℂ) : Prop :=\n  0 < n ∧ ∀ M : Submodule ℂ (Fin n → ℂ),\n    (∀ g x, x ∈ M → (rho g : Matrix (Fin n) (Fin n) ℂ) *ᵥ x ∈ M) → M = ⊥ ∨ M = ⊤\n\nnoncomputable def HanLiuTwirling.Inequivalent {n k : ℕ} (rho : G →* Matrix.unitaryGroup (Fin n) ℂ)\n    (sigma : G →* Matrix.unitaryGroup (Fin k) ℂ) : Prop :=\n  ¬ ∃ T : (Fin n → ℂ) ≃ₗ[ℂ] (Fin k → ℂ), ∀ g x,\n    T ((rho g : Matrix (Fin n) (Fin n) ℂ) *ᵥ x) =\n      (sigma g : Matrix (Fin k) (Fin k) ℂ) *ᵥ T x\n\nnoncomputable def HanLiuTwirling.blockRep {d : ℕ} {n : Fin d → ℕ}\n    (rho : ∀ i, G →* Matrix.unitaryGroup (Fin (n i)) ℂ) (m : Fin d → ℕ) :\n    G →* Matrix.unitaryGroup (Σ i, Fin (m i) × Fin (n i)) ℂ where\n  toFun g := ⟨blockDiagonal' (fun i =>\n    (1 : Matrix (Fin (m i)) (Fin (m i)) ℂ) ⊗ₖ (rho i g : Matrix _ _ ℂ)), by\n    apply Matrix.mem_unitaryGroup_iff'.mpr\n    simp only [Matrix.star_eq_conjTranspose, Matrix.blockDiagonal'_conjTranspose,\n      Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one, ← Matrix.blockDiagonal'_mul,\n      ← Matrix.mul_kronecker_mul, Matrix.one_mul]\n    simp only [← Matrix.star_eq_conjTranspose, Matrix.mem_unitaryGroup_iff'.mp (rho _ g).property,\n        Matrix.one_kronecker_one]\n    change blockDiagonal' (1 : ∀ i : Fin d, Matrix (Fin (m i) × Fin (n i)) (Fin (m i) × Fin (n i))\n        ℂ) = 1\n    exact Matrix.blockDiagonal'_one⟩\n  map_one' := by\n    apply Subtype.ext\n    simp only [MonoidHom.map_one, Submonoid.coe_one, Matrix.one_kronecker_one]\n    change blockDiagonal' (1 : ∀ i : Fin d, Matrix (Fin (m i) × Fin (n i)) (Fin (m i) × Fin (n i))\n        ℂ) = 1\n    exact Matrix.blockDiagonal'_one\n  map_mul' g h := by\n    apply Subtype.ext\n    simp only [map_mul, Submonoid.coe_mul, ← Matrix.blockDiagonal'_mul,\n      ← Matrix.mul_kronecker_mul, Matrix.one_mul]\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G] (d : ℕ) (n m : Fin d → ℕ)\n    (rho : ∀ i, G →* Matrix.unitaryGroup (Fin (n i)) ℂ),\n    (∀ i, HanLiuTwirling.Irreducible (rho i)) →\n    (∀ i j, i ≠ j → HanLiuTwirling.Inequivalent (rho i) (rho j)) →\n    (∀ i, 1 ≤ m i) → ∀ k : ℕ,\n    HanLiuTwirling.frameLength k ≤ d → d < HanLiuTwirling.frameLength (k + 1) →\n    HanLiuTwirling.pr (HanLiuTwirling.twirl (HanLiuTwirling.blockRep rho m)) = max (HanLiuTwirling.beta (HanLiuTwirling.blockRep rho m)) k\n",
+    "state": "preparing",
+    "target_digest": "9b483d5af29aa76a8feb2dba6300a2ea62506a74552593a0bfa94eaa11b72d82"
+  },
+  "target_id": "proposition"
+}
